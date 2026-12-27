@@ -163,11 +163,14 @@ write.csv(ratio_chisq, "Figure_C4_relative_mse_chisquare.csv", row.names = FALSE
 write.csv(ratio_t, "Figure_C4_relative_mse_t.csv", row.names = FALSE)
 
 # 2. Draw the figure: titles on the first row only.
+# The row labels are placed at the left of each row. Leading spaces in
+# the labels of rows 2 and 3 line all three up with the first one,
+# because the three rows have y-axis tick labels of different width.
 figure_nonnormal <- ggarrange(
   row_figure(ratio_ln, show_title = TRUE),
   row_figure(ratio_chisq, show_title = FALSE),
   row_figure(ratio_t, show_title = FALSE),
-  labels = c("Log-normal(4, 0.2)", "Chi-square(15)", "t(20)"),
+  labels = c("Log-normal(4, 0.2)", "  Chi-square(15)", "        t(20)"),
   label.x = 0, label.y = 1.01, font.label = list(size = 10), ncol = 1
 )
 save_figure_both(figure_nonnormal, "Figure_C4_nonnormal_relative_mse", width = 6, height = 6)
