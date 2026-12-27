@@ -1,4 +1,4 @@
-# Code for variance estimation from a five-number summary
+# Code for variance estimation from the five-number summary
 
 Replication code for Guo, Shi and Xu, *Improved variance estimation for studies reporting medians in meta-analysis*. This folder contains the R scripts, the Appendix B Monte Carlo tables, the four real-data files, and this README. Script names start with `Figure_` or `Table_` when they produce a paper figure or table, then describe the content. Shared helpers are `estimators.R` and `save_figure.R`.
 
