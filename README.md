@@ -124,8 +124,8 @@ The results in the paper were produced and checked with these versions:
 |---|---|
 | R | 4.2.3 |
 | meta | 8.0-1 |
-| metamedian | 1.2-1 |
-| estmeansd | 1.0-1 |
+| metamedian | 1.2.1 |
+| estmeansd | 1.0.1 |
 
 `meta` is used in three scripts: `Table_1_simulated_meta_analyses.R`, `Figure_3_UCI_Heart_Disease_forest.R` and `Figure_D6_covid_forest.R`.
 
