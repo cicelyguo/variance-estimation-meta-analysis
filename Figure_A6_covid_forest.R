@@ -1,4 +1,4 @@
-# Appendix D.3: COVID-19 patient age, Figure D6 and Table D5.
+# Appendix D.3: COVID-19 patient age, Figure A6 and Table A5.
 #
 # What this script does
 #   The data set dat.age in metamedian has 51 studies comparing the
@@ -17,11 +17,11 @@
 # Meta-analysis
 #   metacont() with Hedges' g and REML
 #
-# Table D5 compares
+# Table A5 compares
 #   benchmark using only the 22 mean studies
 #   proposed and linear normality-based analyses on 44 studies
 #   Box-Cox, quantile estimation and MLN on all 51 studies
-# Figure D6 is the forest plot of the proposed analysis.
+# Figure A6 is the forest plot of the proposed analysis.
 # Studies in the forest plot are ordered by
 #   -abs(TE_proposed / TE_linear)
 # so that the studies where the two methods differ most appear first.
@@ -30,11 +30,11 @@
 # arm so that the pooled SMDs match the paper.
 #
 # Output
-#   printed Table D5 numbers
-#   Figure_D6_covid_forest.pdf / .eps
+#   printed Table A5 numbers
+#   Figure_A6_covid_forest.pdf / .eps
 #
 # How to run, from this directory:
-#   Rscript Figure_D6_covid_forest.R
+#   Rscript Figure_A6_covid_forest.R
 #
 # Run time: 2 s on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -65,7 +65,7 @@ library(estmeansd)
 #   not: the 44 included studies are large enough that the exact and
 #   approximate SMD formulae give 1.0047 [0.8752; 1.1343] either way, which
 #   matches the published 1.005 [0.875; 1.134] to four decimals. Any recent
-#   meta version reproduces Table D5.
+#   meta version reproduces Table A5.
 
 if (file.exists("dat.age.csv")) {
   dat <- read.csv("dat.age.csv", stringsAsFactors = FALSE)
@@ -168,7 +168,7 @@ print_fit(fit_qe, "Quantile estimation")
 print_fit(fit_bc, "Box-Cox")
 print_fit(fit_mln, "MLN")
 
-save_base_figure_both("Figure_D6_covid_forest", width = 11, height = 11, function() {
+save_base_figure_both("Figure_A6_covid_forest", width = 11, height = 11, function() {
   forest(fit_proposed,
          digits.se = 1, digits.mean = 1, digits.sd = 1, digits = 3, digits.TE = 1,
          main = "Quadratic Estimators",

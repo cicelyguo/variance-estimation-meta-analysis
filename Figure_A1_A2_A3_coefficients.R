@@ -1,4 +1,4 @@
-# Appendix B: Figures B1, B2 and B3, coefficient approximations.
+# Appendix B: Figures A1, A2 and A3, coefficient approximations.
 #
 # What the figures show
 #   Green points: Monte Carlo coefficients for n up to 601
@@ -11,17 +11,17 @@
 #   If the red curve follows the green points, the closed-form
 #   approximation is accurate enough for practice.
 #
-# Figure B1: theta1 and theta2, median and range
-# Figure B2: beta1 and beta2, median and IQR
-# Figure B3: w3, median, range and IQR
+# Figure A1: theta1 and theta2, median and range
+# Figure A2: beta1 and beta2, median and IQR
+# Figure A3: w3, median, range and IQR
 #
 # Input
-#   Table_B1_coefficients_appendix.csv
+#   Table_A1_coefficients_appendix.csv
 # Output
-#   Figure_B1_theta, Figure_B2_beta, Figure_B3_w3, each as PDF and EPS
+#   Figure_A1_theta, Figure_A2_beta, Figure_A3_w3, each as PDF and EPS
 #
 # How to run, from this directory:
-#   Rscript Figure_B1_B2_B3_coefficients.R
+#   Rscript Figure_A1_A2_A3_coefficients.R
 #
 # Run time: 1 s on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -45,13 +45,13 @@ library(dplyr)
 library(tidyr)
 library(patchwork)
 
-coef_path <- "Table_B1_coefficients_appendix.csv"
+coef_path <- "Table_A1_coefficients_appendix.csv"
 if (!file.exists(coef_path)) {
-  stop("Table_B1_coefficients_appendix.csv is missing. Run Table_B1_combine_coefficients.R first.")
+  stop("Table_A1_coefficients_appendix.csv is missing. Run Table_A1_combine_coefficients.R first.")
 }
 
 coef <- read.csv(coef_path)
-# The figures only go up to n = 601. Table B1 also has 801 and 1001.
+# The figures only go up to n = 601. Table A1 also has 801 and 1001.
 points <- coef[coef$n <= 601, c("n", "theta1", "theta2", "beta1", "beta2", "w3")]
 
 # Stack the five coefficient columns so each point is one row.
@@ -111,7 +111,7 @@ figure_theta <- plot_variable("theta1") | plot_variable("theta2")
 figure_beta <- plot_variable("beta1") | plot_variable("beta2")
 figure_w3 <- plot_variable("w3")
 
-save_figure_both(figure_theta, "Figure_B1_theta", width = 6, height = 3)
-save_figure_both(figure_beta, "Figure_B2_beta", width = 6, height = 3)
-save_figure_both(figure_w3, "Figure_B3_w3", width = 3, height = 3)
+save_figure_both(figure_theta, "Figure_A1_theta", width = 6, height = 3)
+save_figure_both(figure_beta, "Figure_A2_beta", width = 6, height = 3)
+save_figure_both(figure_w3, "Figure_A3_w3", width = 3, height = 3)
 cat("wrote coefficient figures\n")

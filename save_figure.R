@@ -8,7 +8,7 @@
 #     Figure_1_variance_estimation.eps
 #
 # File names follow the printed paper numbers:
-#   Figure_1_..., Figure_B1_..., Figure_C4_..., Figure_D5_..., Figure_D6_....
+#   Figure_1_..., Figure_A1_..., Figure_A4_..., Figure_A5_..., Figure_A6_....
 #
 # How to reuse
 #   After you have a ggplot object, call

@@ -1,17 +1,17 @@
-# Appendix B: print Table B1, the Monte Carlo coefficient values.
+# Appendix B: print Table A1, the Monte Carlo coefficient values.
 #
 # This script does not rerun the simulation. It reads
-# Table_B1_coefficients_appendix.csv, keeps the five coefficients
+# Table_A1_coefficients_appendix.csv, keeps the five coefficients
 # used in the paper, and rounds them to four decimal places.
 #
 # Input
-#   Table_B1_coefficients_appendix.csv
+#   Table_A1_coefficients_appendix.csv
 # Output
 #   printed table
-#   Table_B1_coefficients.csv
+#   Table_A1_coefficients.csv
 #
 # How to run, from this directory:
-#   Rscript Table_B1_coefficients.R
+#   Rscript Table_A1_coefficients.R
 #
 # Run time: 1 s on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 
@@ -24,13 +24,13 @@ script_dir <- if (length(file_arg)) {
 }
 setwd(script_dir)
 
-coef_path <- "Table_B1_coefficients_appendix.csv"
+coef_path <- "Table_A1_coefficients_appendix.csv"
 if (!file.exists(coef_path)) {
-  stop("Table_B1_coefficients_appendix.csv is missing. Run Table_B1_combine_coefficients.R first.")
+  stop("Table_A1_coefficients_appendix.csv is missing. Run Table_A1_combine_coefficients.R first.")
 }
 
 coef <- read.csv(coef_path)
-# Keep only the columns printed in Table B1, rounded to four decimals.
+# Keep only the columns printed in Table A1, rounded to four decimals.
 tab <- data.frame(
   n = coef$n,
   theta1 = round(coef$theta1, 4),
@@ -41,5 +41,5 @@ tab <- data.frame(
 )
 print(tab, row.names = FALSE)
 
-write.csv(tab, "Table_B1_coefficients.csv", row.names = FALSE)
-cat("wrote Table_B1_coefficients.csv\n")
+write.csv(tab, "Table_A1_coefficients.csv", row.names = FALSE)
+cat("wrote Table_A1_coefficients.csv\n")

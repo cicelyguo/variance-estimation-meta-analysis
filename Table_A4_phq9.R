@@ -1,4 +1,4 @@
-# Appendix D.2: PHQ-9 scores, Table D4.
+# Appendix D.2: PHQ-9 scores, Table A4.
 #
 # What this script does
 #   PHQ-9 is a depression score. The data set dat.phq9_raw in the
@@ -11,16 +11,16 @@
 #
 # ARE here is the average relative error
 #   ARE = mean( (estimate - sample variance) / sample variance )
-# The paper reports these ARE values to three decimals in Table D4.
+# The paper reports these ARE values to three decimals in Table A4.
 #
 # Only group 1 of each study is used, matching the paper.
 #
 # Output
 #   printed table
-#   Table_D4_phq9_are.csv
+#   Table_A4_phq9_are.csv
 #
 # How to run, from this directory:
-#   Rscript Table_D4_phq9.R
+#   Rscript Table_A4_phq9.R
 #
 # Run time: under 1 s on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -86,5 +86,5 @@ tab <- data.frame(
 )
 print(tab, digits = 3, row.names = FALSE)
 
-write.csv(tab, "Table_D4_phq9_are.csv", row.names = FALSE)
-cat("wrote Table_D4_phq9_are.csv\n")
+write.csv(tab, "Table_A4_phq9_are.csv", row.names = FALSE)
+cat("wrote Table_A4_phq9_are.csv\n")

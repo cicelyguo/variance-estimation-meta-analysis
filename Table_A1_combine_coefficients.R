@@ -1,23 +1,23 @@
 # Appendix B: combine the independent Monte Carlo runs.
 #
-# Table_B1_monte_carlo.R writes one file for each sample size
+# Table_A1_monte_carlo.R writes one file for each sample size
 # and each seed. This script stacks those files and writes two tables:
 #
-#   Table_B1_coefficients_all_seeds.csv
+#   Table_A1_coefficients_all_seeds.csv
 #     One row for every finished (n, seed). With 12 sample sizes and
 #     100 seeds this is 1200 rows.
 #
-#   Table_B1_coefficients_appendix.csv
+#   Table_A1_coefficients_appendix.csv
 #     The sums stored in the seed files are added, and theta1, theta2,
 #     beta1, beta2 and w3 are computed once from the combined moments.
 #     Adding the sums is the same as one simulation of length 1e10.
-#     This is the table used for Table B1 and Figures B1-B3.
+#     This is the table used for Table A1 and Figures A1-A3.
 #
-# Table_B1_coefficients.R and Figure_B1_B2_B3_coefficients.R read
-# Table_B1_coefficients_appendix.csv directly.
+# Table_A1_coefficients.R and Figure_A1_A2_A3_coefficients.R read
+# Table_A1_coefficients_appendix.csv directly.
 #
 # How to run, from this directory, after the seed files are complete:
-#   Rscript Table_B1_combine_coefficients.R
+#   Rscript Table_A1_combine_coefficients.R
 #
 # Run time: 1 s, after the seed files exist on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -52,7 +52,7 @@ for (n in sort(unique(raw$n))) {
   }
 
   # Rebuild the pooled sums, then repeat the same coefficient
-  # calculation used in Table_B1_monte_carlo.R.
+  # calculation used in Table_A1_monte_carlo.R.
   nrep <- sum(one$nrep)
   total_sum <- colSums(one[, paste0("sum", 1:6)])
   prod_values <- colSums(one[, paste0("prod", 1:21)])
@@ -107,10 +107,10 @@ rownames(all_seeds) <- NULL
 appendix <- do.call(rbind, appendix)
 rownames(appendix) <- NULL
 
-write.csv(all_seeds, "Table_B1_coefficients_all_seeds.csv", row.names = FALSE)
-write.csv(appendix, "Table_B1_coefficients_appendix.csv", row.names = FALSE)
+write.csv(all_seeds, "Table_A1_coefficients_all_seeds.csv", row.names = FALSE)
+write.csv(appendix, "Table_A1_coefficients_appendix.csv", row.names = FALSE)
 
-cat("wrote Table_B1_coefficients_all_seeds.csv with ", nrow(all_seeds), " rows\n", sep = "")
-cat("\nwrote Table_B1_coefficients_appendix.csv\n")
-cat("Use Table_B1_coefficients_appendix.csv for the appendix table.\n")
+cat("wrote Table_A1_coefficients_all_seeds.csv with ", nrow(all_seeds), " rows\n", sep = "")
+cat("\nwrote Table_A1_coefficients_appendix.csv\n")
+cat("Use Table_A1_coefficients_appendix.csv for the appendix table.\n")
 print(appendix[, c("n", coef_cols)], digits = 6)

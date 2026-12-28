@@ -75,7 +75,7 @@ eta_wan <- function(n) {
 }
 
 # Approximate coefficients from Appendix B of the paper.
-# The Monte Carlo "true" values are in Table_B1_coefficients_appendix.csv.
+# The Monte Carlo "true" values are in Table_A1_coefficients_appendix.csv.
 # These closed-form curves are what the applied estimators actually use,
 # so a new sample size does not require a new simulation.
 #

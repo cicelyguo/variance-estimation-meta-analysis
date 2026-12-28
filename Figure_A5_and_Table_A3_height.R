@@ -1,14 +1,14 @@
-# Appendix D.1: human height, Figure D5 and Tables D2 and D3.
+# Appendix D.1: human height, Figure A5 and Tables A2 and A3.
 #
 # What this script does
 #   It uses the Heinz et al. height data, 507 physically active adults.
 #   Heights are in centimetres. For men and for women it
 #     1. prints the Shapiro-Wilk p-value,
-#     2. prints the five-number summary (Table D2),
+#     2. prints the five-number summary (Table A2),
 #     3. computes the sample variance and the linear and proposed
-#        variance estimates in the three reporting scenarios (Table D3),
-#     4. draws histograms of the two height distributions (Figure D5).
-#   The pooled row of Table D3 assumes equal population variances and
+#        variance estimates in the three reporting scenarios (Table A3),
+#     4. draws histograms of the two height distributions (Figure A5).
+#   The pooled row of Table A3 assumes equal population variances and
 #   uses the usual pooled-variance formula.
 #
 # Data
@@ -16,12 +16,12 @@
 #   sex == 1 is male, sex == 0 is female. Height is the column hgt.
 #
 # Output
-#   printed Tables D2 and D3
-#   Table_D3_height_variance.csv
-#   Figure_D5_height_histograms.pdf / .eps
+#   printed Tables A2 and A3
+#   Table_A3_height_variance.csv
+#   Figure_A5_height_histograms.pdf / .eps
 #
 # How to run, from this directory:
-#   Rscript Figure_D5_and_Table_D3_height.R
+#   Rscript Figure_A5_and_Table_A3_height.R
 #
 # Run time: under 1 s on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -61,7 +61,7 @@ print(five_number(male))
 cat("Female five-number summary:\n")
 print(five_number(female))
 
-# One row of Table D3: sample variance, then linear and proposed
+# One row of Table A3: sample variance, then linear and proposed
 # variances in S1, S2 and S3. Linear values are squared SDs.
 variance_row <- function(data) {
   five <- five_number(data)
@@ -91,7 +91,7 @@ v_pooled <- ((n_male - 1) * v_male + (n_female - 1) * v_female) / (n_male + n_fe
 tab <- round(rbind(Male = v_male, Female = v_female, Pooled = v_pooled), 2)
 print(tab)
 
-write.csv(tab, "Table_D3_height_variance.csv")
+write.csv(tab, "Table_A3_height_variance.csv")
 
 height_data <- data.frame(
   height = c(male, female),
@@ -108,5 +108,5 @@ figure_height <- ggplot(height_data, aes(x = height, fill = sex)) +
   theme_bw(base_size = 10) +
   theme(legend.position = "none", strip.text = element_text(face = "bold"))
 
-save_figure_both(figure_height, "Figure_D5_height_histograms", width = 6, height = 3)
+save_figure_both(figure_height, "Figure_A5_height_histograms", width = 6, height = 3)
 cat("wrote height figure and table\n")

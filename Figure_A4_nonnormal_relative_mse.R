@@ -1,4 +1,4 @@
-# Appendix C: Figure C4, relative MSE under mild departures from normality.
+# Appendix C: Figure A4, relative MSE under mild departures from normality.
 #
 # What this script does
 #   The proposed estimators were derived under normality. This figure
@@ -23,11 +23,11 @@
 # so the five-number summary uses R's default sample quantile.
 #
 # Output
-#   Figure_C4_nonnormal_relative_mse.pdf / .eps
+#   Figure_A4_nonnormal_relative_mse.pdf / .eps
 #   Three CSV files with the plotted relative MSE values
 #
 # How to run, from this directory:
-#   Rscript Figure_C4_nonnormal_relative_mse.R
+#   Rscript Figure_A4_nonnormal_relative_mse.R
 #
 # Run time: 1.7 min on an Apple M2 laptop, 8 cores, 8 GB memory, R 4.2.3, meta 8.0-1.
 #
@@ -55,7 +55,7 @@ library(patchwork) # placing panels side by side with |
 library(ggpubr)    # stacking the three rows with labels
 
 nrep <- 1e5                         # 100,000 replications at each n
-ns <- c(5, 10, 25, 50, 75, 100)     # sample sizes used in Figure C4
+ns <- c(5, 10, 25, 50, 75, 100)     # sample sizes used in Figure A4
 
 # Each column of data_mat is one sample. Return the five-number summary.
 five_from_matrix <- function(data_mat) {
@@ -99,7 +99,7 @@ simulate_distribution <- function(draw_mat, sigma) {
 }
 
 # One panel: blue solid line with filled circles, dashed line at 1.
-# show_title is TRUE only on the first row of Figure C4.
+# show_title is TRUE only on the first row of Figure A4.
 plot_ratio <- function(data, scenario, ytitle = "", show_title = TRUE) {
   titles <- c(S1 = "Median and range", S2 = "Median and IQR",
               S3 = "Median, range and IQR")
@@ -123,7 +123,7 @@ plot_ratio <- function(data, scenario, ytitle = "", show_title = TRUE) {
     )
 }
 
-# One row of Figure C4: S1, S2 and S3 side by side.
+# One row of Figure A4: S1, S2 and S3 side by side.
 row_figure <- function(ratio, show_ylab = TRUE, show_title = TRUE) {
   ylab <- if (show_ylab) "Relative MSE" else " "
   plot_ratio(ratio, "S1", ylab, show_title) |
@@ -158,9 +158,9 @@ ratio_t <- simulate_distribution(
 )
 
 # Save the plotted numbers so they can be checked without reading the figure.
-write.csv(ratio_ln, "Figure_C4_relative_mse_lognormal.csv", row.names = FALSE)
-write.csv(ratio_chisq, "Figure_C4_relative_mse_chisquare.csv", row.names = FALSE)
-write.csv(ratio_t, "Figure_C4_relative_mse_t.csv", row.names = FALSE)
+write.csv(ratio_ln, "Figure_A4_relative_mse_lognormal.csv", row.names = FALSE)
+write.csv(ratio_chisq, "Figure_A4_relative_mse_chisquare.csv", row.names = FALSE)
+write.csv(ratio_t, "Figure_A4_relative_mse_t.csv", row.names = FALSE)
 
 # 2. Draw the figure: titles on the first row only.
 # The row labels are placed at the left of each row. Leading spaces in
@@ -173,7 +173,7 @@ figure_nonnormal <- ggarrange(
   labels = c("Log-normal(4, 0.2)", "  Chi-square(15)", "        t(20)"),
   label.x = 0, label.y = 1.01, font.label = list(size = 10), ncol = 1
 )
-save_figure_both(figure_nonnormal, "Figure_C4_nonnormal_relative_mse", width = 6, height = 6)
+save_figure_both(figure_nonnormal, "Figure_A4_nonnormal_relative_mse", width = 6, height = 6)
 
 print(ratio_ln, digits = 3)
 print(ratio_chisq, digits = 3)

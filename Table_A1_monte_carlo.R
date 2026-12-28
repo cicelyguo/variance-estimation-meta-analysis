@@ -13,12 +13,12 @@
 #   One run writes one file, for example results/n0005_seed01.csv.
 #   The file holds that run's coefficients and the sums needed to
 #   pool the 100 runs later. The raw samples are not saved.
-#   Table_B1_combine_coefficients.R adds the sums and recomputes the
+#   Table_A1_combine_coefficients.R adds the sums and recomputes the
 #   coefficients from the pooled moments. That pooled table is the
-#   one printed as Table B1.
+#   one printed as Table A1.
 #
 # How to run, from this directory:
-#   Rscript Table_B1_monte_carlo.R
+#   Rscript Table_A1_monte_carlo.R
 #
 # Run time: more than one week on a single Apple M2 laptop with 8 cores and
 #   8 GB memory, running R 4.2.3 and meta 8.0-1. The full run is 12 sample
@@ -39,7 +39,7 @@
 #   Change ns, seeds or nrep. Keep n = 4Q + 1 if you want the
 #   quartiles to be single order statistics, as in the paper.
 
-# Sample sizes in Table B1. Each satisfies n = 4Q + 1.
+# Sample sizes in Table A1. Each satisfies n = 4Q + 1.
 ns <- c(5, 9, 21, 61, 101, 201, 301, 401, 501, 601, 801, 1001)
 # Independent runs. The companion script pools them within each n.
 seeds <- 1:100
